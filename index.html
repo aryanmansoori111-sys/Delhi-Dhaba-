@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Delhi Dhaba | Order Online</title>
+<style>
+:root{--gold:#e9b91d;--ink:#27170d;--cream:#fff8e9;--muted:#806d58}
+*{box-sizing:border-box}body{margin:0;background:#f7f1e6;color:var(--ink);font-family:Arial,sans-serif;background-image:radial-gradient(#d8c49a .6px,transparent .6px);background-size:18px 18px}
+header{background:linear-gradient(135deg,#120d09,#392312 65%,#120d09);color:#fff;padding:30px 16px;text-align:center;border-bottom:4px solid var(--gold);box-shadow:0 8px 28px #1c100b30}
+header h1{font-family:Georgia,serif;font-size:clamp(32px,5vw,46px);margin:0;letter-spacing:4px;text-shadow:0 2px 12px #e9b91d55}header p{margin:7px 0 0;color:#f5d875}
+.pill{display:inline-block;background:#1f6d3b;color:white;padding:7px 13px;border-radius:20px;font-size:13px;margin-top:12px}
+.wrap{max-width:1180px;margin:auto;padding:22px 16px}.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}
+input,select,textarea{font:inherit;border:1px solid #d9c9a9;border-radius:11px;padding:12px;background:white;color:#24170e;outline:none}input:focus,select:focus,textarea:focus{border-color:#bd901e;box-shadow:0 0 0 3px #e9b91d22}
+#search{flex:1;min-width:190px}.tabs{display:flex;gap:8px;overflow:auto;padding:4px 0 12px}
+.tabs button,.add,.checkout{border:0;border-radius:10px;padding:10px 14px;font-weight:bold;cursor:pointer}
+.tabs button{background:#fffaf0;border:1px solid #e0cfa9;color:#3a2614;white-space:nowrap}.tabs button.active{background:var(--gold);border-color:#b78c14;box-shadow:0 3px 10px #c49a2a33}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:18px;align-items:start}
+.items{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.item{background:linear-gradient(160deg,#fff 0%,#fffaf0 100%);border:1px solid #e4d2ad;border-radius:17px;padding:16px;box-shadow:0 5px 18px #51300c12;transition:transform .18s,box-shadow .18s}.item:hover{transform:translateY(-3px);box-shadow:0 10px 24px #51300c20}
+.item h3{font-size:16px;margin:0 0 10px}.prices{display:flex;gap:7px;flex-wrap:wrap}.price{font-size:13px;color:#684c2e;background:#fff4d8;padding:5px 8px;border-radius:7px}
+.add{background:linear-gradient(135deg,#2a1a10,#593719);color:#fff;margin-top:12px;width:100%;padding:12px;border:1px solid #9b762d}.add:hover{background:#55351b}
+.cart{background:linear-gradient(160deg,#fff,#fff8e9);border:1px solid #d9c18f;border-top:4px solid var(--gold);border-radius:17px;padding:17px;position:sticky;top:12px;box-shadow:0 8px 24px #51300c12}.cart h2{margin:0 0 12px;font-family:Georgia,serif}
+.cartline{display:flex;justify-content:space-between;gap:8px;padding:9px 0;border-bottom:1px solid #eee2cb;font-size:14px}.qty{display:flex;align-items:center;gap:7px}.qty button{border:0;background:#f3e5c5;border-radius:6px;padding:4px 8px}
+.total{font-size:19px;font-weight:bold;display:flex;justify-content:space-between;margin:14px 0}
+.fields{display:grid;gap:8px;margin-top:12px}.fields input,.fields textarea{width:100%}.checkout{background:linear-gradient(135deg,#138443,#0b6532);color:white;width:100%;padding:15px;font-size:16px;margin-top:10px;box-shadow:0 5px 14px #13844330}
+.note{font-size:12px;color:var(--muted);line-height:1.5}.empty{color:#8c7b66;font-size:14px}
+@media(max-width:760px){.layout{grid-template-columns:1fr}.cart{position:static;grid-row:1}.items{grid-template-columns:repeat(2,minmax(0,1fr))}.item{padding:11px}.item h3{font-size:14px}}
+@media(max-width:390px){.items{grid-template-columns:1fr 1fr}.item .price{font-size:11px}}
+</style></head>
+<body>
+<header><h1>DELHI DHABA</h1><p>PURE VEGETARIAN • INDIAN + CHINESE</p><span class="pill">FREE HOME DELIVERY</span></header>
+<div class="wrap">
+ <div class="toolbar"><input id="search" placeholder="Search food items…"><select id="sort"><option value="">Sort: Menu order</option><option value="low">Price: Low to high</option></select></div>
+ <nav class="tabs" id="tabs"></nav>
+ <div class="layout"><main><div class="items" id="items"></div></main>
+ <aside class="cart"><h2>Your Cart <span id="cartCount" style="font: bold 12px Arial;background:#f3e2b6;padding:5px 9px;border-radius:20px;vertical-align:middle">0 items</span></h2><div id="cart"><p class="empty">Your cart is empty. Add delicious food!</p></div>
+ <div class="total"><span>Total</span><span id="total">₹0</span></div><button type="button" onclick="clearCart()" style="border:0;background:#f3e5c5;color:#51351a;border-radius:8px;padding:8px 11px;font-weight:bold;cursor:pointer">Clear cart</button>
+ <div class="fields"><input id="customer" placeholder="Your name *"><input id="phone" inputmode="tel" placeholder="Mobile number *"><textarea id="address" rows="3" placeholder="Full delivery address *"></textarea><textarea id="instruction" rows="2" placeholder="Delivery instructions (optional)"></textarea></div>
+ <button class="checkout" onclick="sendOrder()">Order on WhatsApp</button><p class="note">Delivery is free. Your order will be sent to Delhi Dhaba on WhatsApp. Order is confirmed only after the restaurant replies.</p>
+ </aside></div>
+</div>
+<script>
+const menu = [
+["Starters","Chatpati Chaap",220],["Starters","Paneer Tikka",220],["Starters","Tandoori Chaap",220],["Starters","Tandoori Malai Chaap",220],["Starters","Afgani Malai Chaap",240],["Starters","Tandoori Mushroom Tikka",240],["Starters","Achari Chaap Tikka",240],["Starters","Malai Paneer Tikka",250],["Starters","Hariyali Panner Tikka",250],["Starters","SPL. Combo (Paneer Tikka, Chatpati Chaap, Malai Chaap)",250],
+["Roll","Chatpati Chaap Roll",250],["Roll","Paneer Tikka Roll",250],["Roll","Tandoori Chaap Roll",250],["Roll","Tandoori Malai Chaap Roll",250],["Roll","Tandoori Mushroom Roll",280],["Roll","Malai Paneer Tikka Roll",280],
+["Roti/Naan","Tandoori Roti",10],["Roti/Naan","Tandoori Butter Roti",12],["Roti/Naan","Lachha Paratha",35],["Roti/Naan","Plain Naan",30],["Roti/Naan","Butter Naan",35],["Roti/Naan","Missi Roti",30],["Roti/Naan","Mix Naan",60],["Roti/Naan","Green/red chilli paratha",50],["Roti/Naan","Allo Naan/Paranth",50],["Roti/Naan","Onion naan/Paratha",50],["Roti/Naan","Garlic Naan/Parantha",50],["Roti/Naan","Spl. Paneer Naan/Parantha",60],["Roti/Naan","Pudina Parantha",50],["Roti/Naan","Chur Chur Naan",60],["Roti/Naan","Spl. Chaap Pratha",60],
+["Paneer & Kofta","SPL. Paneer Lababdar",250,350],["Paneer & Kofta","SPL. Paneer Dhania Adkari",250,350],["Paneer & Kofta","Shahi Paneer",150,250],["Paneer & Kofta","Kadhai Paneer",180,280],["Paneer & Kofta","Paneer Bhurji",200,300],["Paneer & Kofta","Paneer Butter Masala",180,280],["Paneer & Kofta","Tawa Panner",180,280],["Paneer & Kofta","Handi Paneer",200,300],["Paneer & Kofta","Panner Do Pyaza",180,280],["Paneer & Kofta","Palak Paneer",150,250],["Paneer & Kofta","Shahi Kofta (Red)",180,280],["Paneer & Kofta","Malai Kofta (White)",200,300],["Paneer & Kofta","Palak kofta",160,260],["Paneer & Kofta","Pindi Chana",160,260],["Paneer & Kofta","Mix Veg",150,250],["Paneer & Kofta","Chana Masala",150,250],["Paneer & Kofta","Matar Paneer",150,250],
+["Mushroom","Mushroom Masala",180,280],["Mushroom","Matar Mushroom Masala",180,280],["Mushroom","Butter Mushroom Masala",200,300],["Mushroom","Kadhai Mushroom",200,300],["Mushroom","Palak Mushroom",180,280],
+["Chaap","Tawa Chaap",160,260],["Chaap","Kadhai Chaap",180,280],["Chaap","Shahi Chaap",150,250],["Chaap","Palak Chaap",150,250],["Chaap","Handi Chaap",200,300],["Chaap","Malai Chaap",200,300],["Chaap","SPL. Butter Malai Chaap",250,350],
+["Indian","Dal Makhni",160,250],["Indian","Rajma Makhani",160,250],["Indian","Rajma Fry",160],["Indian","Dal Tadka",160],["Indian","Chola fry",160],["Indian","Kadi Pakoda fry",160],["Indian","Jeera Aloo",140,200],["Indian","Dal tadka (black)",140,220],["Indian","Sarson ka saag (seasonal)",150,220],
+["Thali","Lachha Thali",200],["Thali","Butter Naan Thali",220],["Thali","Onion Naan thali",250],["Thali","Paneer Naan Thali",260],["Thali","Aloo Naan Thali",250],["Thali","Butter Roti Thali",180],
+["Rice","Plain Rice",120],["Rice","Jeera Rice",140],["Rice","Veg. Biryani",200],["Rice","Rajma rice",150],["Rice","Kadi rice",150],["Rice","Chola rice",150],["Rice","Veg. Pulao",180],
+["Beverages","Spl. Sweet Lassi",99],["Beverages","Namkeen Lassi",79],["Beverages","Mix Raita",120],["Beverages","Allo raita",120],["Beverages","Boondi raita",99],["Beverages","Soft Drink (MRP)",null],["Beverages","Water (1 Ltr., MRP)",null],
+["Chinese Rice","Veg. Fried Rice",160],["Chinese Rice","Singapuri Rice",180],["Chinese Rice","Hakka Rice",180],["Chinese Rice","Paneer Fried Rice",150,200],["Chinese Rice","Chilli Garlic Rice",150,200],["Chinese Rice","Special Manchurian Rice",180,220],
+["Pasta","White sauce pasta",200],["Pasta","Red sauce pasta",200],["Pasta","Mix sauce pasta",200],
+["Soup","Manchow Soup",100],["Soup","Vegi Soup",100],["Soup","Tomato Soup",100],["Soup","Sweet Corn Soup",120],
+["Sweets","Gulab Jamun (2 pcs)",80],["Sweets","Gulab Jamun (1 pc)",50],
+["Green Salad","Green Salad",100],["Green Salad","Creamy Pyazz",129],["Green Salad","Masla Pyazz",129],
+["Momos","Veg Steam Momos",140],["Momos","Veg. Fried Momos",100,140],["Momos","Veg. Tandoori Momos",120,180],["Momos","Veg. Kurkure Momos",140,180],["Momos","Veg. Afghani Tandoori Momos",160,220],["Momos","Paneer Steam Momos",140],["Momos","Paneer Fried Momos",100,160],["Momos","Paneer Kurkure Momos",150,200],["Momos","Paneer Tandoori Momos",160,200],["Momos","Paneer Afghani Tandoori Momos",180,250],["Momos","Chilly Veg Momos",200],["Momos","Chilly Paneer Momos",240],
+["Noodles","Veg Chowmein",150],["Noodles","Hakka Noodles",140,200],["Noodles","Paneer Chowmein",140,200],["Noodles","Chilli Garlic Chowmein",180,250],["Noodles","Singapuri Chowmein",180,250],
+["Chinese","Chilli Potato",160],["Chinese","French Fry",150],["Chinese","Honey Chilli Potato",120,180],["Chinese","Paneer Spring Roll",120,180],["Chinese","Chowmein Spring Roll",100,150],["Chinese","Veg Manchurian (Dry)",140,180],["Chinese","Veg Manchurian (Gravy)",160,200],["Chinese","Chilli Chaap (Dry)",180,280],["Chinese","Chilli Chaap (Gravy)",200,300],["Chinese","Chilli Paneer (Dry)",180,280],["Chinese","Chilli Paneer (Gravy)",200,300]
+];
+let category="All", cart={};
+const cats=["All",...new Set(menu.map(x=>x[0]))];
+const tabs=document.getElementById("tabs");
+cats.forEach(c=>{let b=document.createElement("button");b.textContent=c;b.onclick=()=>{category=c;render()};b.dataset.cat=c;tabs.appendChild(b)});
+function fmt(n){return n==null?"MRP": "₹"+n}
+function render(){
+ document.querySelectorAll(".tabs button").forEach(b=>b.classList.toggle("active",b.dataset.cat===category));
+ let q=document.getElementById("search").value.toLowerCase(), arr=menu.filter(x=>(category==="All"||x[0]===category)&&x[1].toLowerCase().includes(q));
+ if(document.getElementById("sort").value==="low")arr.sort((a,b)=>(a[2]??99999)-(b[2]??99999));
+ document.getElementById("items").innerHTML=arr.map((x)=>{let idx=menu.indexOf(x),sizes=x.length===4?`<span class="price">Half ${fmt(x[2])}</span><span class="price">Full ${fmt(x[3])}</span>`:`<span class="price">${fmt(x[2])}</span>`;return `<article class="item"><h3>${x[1]}</h3><div class="prices">${sizes}</div>${x.length===4?`<div class="toolbar"><select id="size${idx}"><option value="2">Half</option><option value="3">Full</option></select></div>`:""}<button class="add" onclick="add(${idx})">＋ Add to cart</button></article>`}).join("");
+ drawCart();
+}
+function add(i){let x=menu[i],s=x.length===4?Number(document.getElementById("size"+i).value):2;if(x[s]==null){alert("Please confirm today's MRP with the restaurant.");return}let key=i+"-"+s;if(!cart[key])cart[key]={i,s,q:0};cart[key].q++;drawCart()}
+function change(k,d){cart[k].q+=d;if(cart[k].q<=0)delete cart[k];drawCart()}\nfunction clearCart(){cart={};drawCart()}
+function drawCart(){let entries=Object.entries(cart),el=document.getElementById("cart"),total=0;document.getElementById("cartCount").textContent=entries.reduce((n,[k,v])=>n+v.q,0)+" items";if(!entries.length){el.innerHTML='<p class="empty">Your cart is empty. Add delicious food!</p>'}else{el.innerHTML=entries.map(([k,v])=>{let x=menu[v.i],p=x[v.s],name=x[1]+(x.length===4?" ("+(v.s===2?"Half":"Full")+")":"");total+=p*v.q;return `<div class="cartline"><span>${name}<br>${fmt(p)} × ${v.q}</span><span class="qty"><button onclick="change('${k}',-1)">−</button>${v.q}<button onclick="change('${k}',1)">＋</button></span></div>`}).join("")}document.getElementById("total").textContent=fmt(total)}
+function sendOrder(){let entries=Object.values(cart);if(!entries.length){alert("Please add items to your cart.");return}let name=document.getElementById("customer").value.trim(),phone=document.getElementById("phone").value.trim(),address=document.getElementById("address").value.trim();if(!name||!phone||!address){alert("Please enter your name, mobile number and full delivery address.");return}
+let lines=entries.map(v=>{let x=menu[v.i];return `${x[1]}${x.length===4?" ("+(v.s===2?"Half":"Full")+")":""} x ${v.q} = ₹${x[v.s]*v.q}`});let total=entries.reduce((a,v)=>a+menu[v.i][v.s]*v.q,0);let msg=`Hello Delhi Dhaba! I want to place a home delivery order:%0A%0A${encodeURIComponent(lines.join("\n"))}%0A%0AItem Total: ₹${total}%0ADelivery: FREE%0AName: ${encodeURIComponent(name)}%0AMobile: ${encodeURIComponent(phone)}%0AAddress: ${encodeURIComponent(address)}%0AInstructions: ${encodeURIComponent(document.getElementById("instruction").value.trim())}`;window.open("https://wa.me/919654542788?text="+msg,"_blank")}
+document.getElementById("search").addEventListener("input",render);document.getElementById("sort").addEventListener("change",render);render();
+</script></body></html>
